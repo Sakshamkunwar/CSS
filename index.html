@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSS Demo</title>
+  <style>
+    /* CSS Variables */
+    :root {
+      --primary: #3498db;
+      --secondary: #2ecc71;
+      --dark: #2c3e50;
+      --light: #ecf0f1;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+    }
+
+    .section {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Flexbox */
+    .flex-container {
+      display: flex;
+      gap: 1rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .flex-item {
+      background: var(--primary);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      flex: 1;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+      cursor: pointer;
+    }
+
+    .flex-item:hover {
+      transform: translateY(-5px);
+      background: var(--dark);
+    }
+
+    /* CSS Grid */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .grid-item {
+      background: var(--secondary);
+      color: white;
+      padding: 1rem;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .grid-item.wide { grid-column: span 2; background: var(--primary); }
+    .grid-item.tall { grid-row: span 2; background: var(--dark); }
+
+    /* Box Model */
+    .box-model {
+      background: #ffeaa7;
+      border: 4px solid var(--dark);
+      padding: 1.5rem;
+      margin: 1rem auto;
+      max-width: 300px;
+      border-radius: var(--radius);
+      text-align: center;
+      font-weight: bold;
+    }
+
+    /* Animation */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.05); }
+    }
+
+    .animated-btn {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      margin-top: 0.5rem;
+    }
+
+    .animated-btn:hover { animation: none; transform: scale(1.1); }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .grid-container { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CSS Demonstration</h1>
+
+  <div class="section">
+    <h2>Flexbox Layout</h2>
+    <div class="flex-container">
+      <div class="flex-item">Item 1</div>
+      <div class="flex-item">Item 2</div>
+      <div class="flex-item">Item 3</div>
+    </div>
+    <p style="margin-top:1rem; color:#666; font-size:.9rem;">
+      Hover over the boxes. Flexbox uses <code>justify-content</code> and <code>flex-wrap</code> to distribute items.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>CSS Grid Layout</h2>
+    <div class="grid-container">
+      <div class="grid-item wide">Wide Item (span 2)</div>
+      <div class="grid-item tall">Tall</div>
+      <div class="grid-item">Cell</div>
+      <div class="grid-item">Cell</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Box Model</h2>
+    <div class="box-model">
+      Content → Padding → Border → Margin
+    </div>
+    <p style="color:#666; font-size:.9rem;">Every element follows the CSS box model: content surrounded by padding, border, and margin.</p>
+  </div>
+
+  <div class="section">
+    <h2>Animation & Transitions</h2>
+    <p>This button uses a CSS <code>@keyframes</code> pulse animation.</p>
+    <button class="animated-btn">Hover to Pause</button>
+  </div>
+
+</body>
+</html>
